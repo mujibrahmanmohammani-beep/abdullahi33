@@ -1,0 +1,214 @@
+
+<div class="container mx-auto p-4 sm:p-6 lg:p-8">
+  <header class="text-center mb-8">
+    <h1 class="text-3xl sm:text-4xl font-bold text-gray-800">سامانه ثبت نام و نوبت دهی آنلاین</h1>
+    <p class="mt-2 text-gray-600">لطفا فرم زیر را با دقت و بر اساس اسناد هویتی خود تکمیل نمایید.</p>
+  </header>
+
+  <main class="bg-white rounded-lg shadow-xl p-6 sm:p-8 max-w-4xl mx-auto">
+    @if (isLoading()) {
+      <div class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+        <div class="bg-white p-6 rounded-lg shadow-lg flex items-center space-x-4 space-x-reverse">
+          <svg class="animate-spin h-8 w-8 text-blue-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+          </svg>
+          <span class="text-lg font-medium">در حال ساخت فایل، لطفا شکیبا باشید...</span>
+        </div>
+      </div>
+    }
+
+    @if (step() === 'form') {
+      <form [formGroup]="registrationForm" (ngSubmit)="submitForm()" novalidate>
+        <!-- Section 1: Identity Information -->
+        <fieldset class="border-t-4 border-blue-500 pt-4 mb-8">
+          <legend class="text-xl font-bold text-gray-800 px-4">بخش اول: اطلاعات هویتی</legend>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-4">
+            <div>
+              <label for="passportNumber" class="form-label">شماره پاسپورت (Passport Number)</label>
+              <input id="passportNumber" type="text" class="form-input ltr" formControlName="passportNumber">
+              @if (formControls.passportNumber.invalid && formControls.passportNumber.touched) {
+                <p class="text-red-500 text-xs mt-1">شماره پاسپورت معتبر وارد کنید (7-9 حرف و عدد).</p>
+              }
+            </div>
+            <div>
+              <label for="nameFarsi" class="form-label">نام و تخلص (فارسی)</label>
+              <input id="nameFarsi" type="text" class="form-input" formControlName="nameFarsi">
+              @if (formControls.nameFarsi.invalid && formControls.nameFarsi.touched) {
+                <p class="text-red-500 text-xs mt-1">این فیلد الزامی است.</p>
+              }
+            </div>
+            <div>
+              <label for="nameEnglish" class="form-label">نام و تخلص (انگلیسی - مطابق پاسپورت)</label>
+              <input id="nameEnglish" type="text" class="form-input ltr" formControlName="nameEnglish">
+               @if (formControls.nameEnglish.invalid && formControls.nameEnglish.touched) {
+                <p class="text-red-500 text-xs mt-1">نام انگلیسی را صحیح وارد کنید.</p>
+              }
+            </div>
+            <div>
+              <label for="fatherName" class="form-label">نام پدر (فارسی)</label>
+              <input id="fatherName" type="text" class="form-input" formControlName="fatherName">
+              @if (formControls.fatherName.invalid && formControls.fatherName.touched) {
+                <p class="text-red-500 text-xs mt-1">این فیلد الزامی است.</p>
+              }
+            </div>
+            <div>
+              <label for="grandfatherName" class="form-label">نام پدرکلان (فارسی)</label>
+              <input id="grandfatherName" type="text" class="form-input" formControlName="grandfatherName">
+              @if (formControls.grandfatherName.invalid && formControls.grandfatherName.touched) {
+                <p class="text-red-500 text-xs mt-1">این فیلد الزامی است.</p>
+              }
+            </div>
+            <div>
+              <label for="motherName" class="form-label">نام مادر (فارسی)</label>
+              <input id="motherName" type="text" class="form-input" formControlName="motherName">
+               @if (formControls.motherName.invalid && formControls.motherName.touched) {
+                <p class="text-red-500 text-xs mt-1">این فیلد الزامی است.</p>
+              }
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- Section 2: Contact Information -->
+        <fieldset class="border-t-4 border-blue-500 pt-4 mb-8">
+          <legend class="text-xl font-bold text-gray-800 px-4">بخش دوم: اطلاعات تماس و سکونت</legend>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-4">
+            <div class="md:col-span-2">
+              <label for="addressAfghanistan" class="form-label">آدرس دقیق در افغانستان</label>
+              <input id="addressAfghanistan" type="text" class="form-input" formControlName="addressAfghanistan">
+              @if (formControls.addressAfghanistan.invalid && formControls.addressAfghanistan.touched) {
+                <p class="text-red-500 text-xs mt-1">این فیلد الزامی است.</p>
+              }
+            </div>
+             <div>
+              <label for="phoneAfghanistan" class="form-label">شماره تماس افغانستان (+93)</label>
+              <input id="phoneAfghanistan" type="tel" placeholder="+937..." class="form-input ltr" formControlName="phoneAfghanistan">
+              @if (formControls.phoneAfghanistan.invalid && formControls.phoneAfghanistan.touched) {
+                <p class="text-red-500 text-xs mt-1">شماره تماس با فرمت 937... وارد شود.</p>
+              }
+            </div>
+            <div>
+              <label for="occupation" class="form-label">شغل فعلی</label>
+              <input id="occupation" type="text" class="form-input" formControlName="occupation">
+              @if (formControls.occupation.invalid && formControls.occupation.touched) {
+                <p class="text-red-500 text-xs mt-1">این فیلد الزامی است.</p>
+              }
+            </div>
+             <div class="md:col-span-2">
+              <label for="addressIran" class="form-label">آدرس محل سکونت در ایران</label>
+              <input id="addressIran" type="text" class="form-input" formControlName="addressIran">
+               @if (formControls.addressIran.invalid && formControls.addressIran.touched) {
+                <p class="text-red-500 text-xs mt-1">این فیلد الزامی است.</p>
+              }
+            </div>
+            <div class="md:col-span-2">
+              <label for="consulate" class="form-label">انتخاب سفارت/کنسولگری مورد نظر</label>
+              <select id="consulate" class="form-input" formControlName="consulate">
+                <option value="" disabled>یک مورد را انتخاب کنید</option>
+                @for(item of consulates; track item) {
+                  <option [value]="item">{{item}}</option>
+                }
+              </select>
+               @if (formControls.consulate.invalid && formControls.consulate.touched) {
+                <p class="text-red-500 text-xs mt-1">لطفا یک مرکز را انتخاب کنید.</p>
+              }
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- Section 3: Document Upload -->
+        <fieldset class="border-t-4 border-blue-500 pt-4 mb-8">
+            <legend class="text-xl font-bold text-gray-800 px-4">بخش سوم: آپلود مدارک</legend>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-4">
+                <!-- Personal Photo Upload -->
+                <div>
+                    <label class="form-label">آپلود عکس پرسنلی</label>
+                    <input type="file" (change)="handleFileInput($event, 'personal')" accept="image/*" class="form-input">
+                    @if (filePreviews().personal) {
+                        <img [src]="filePreviews().personal" alt="Personal Photo Preview" class="mt-2 rounded-lg object-cover h-48 w-full border">
+                    }
+                    @if (formControls.personalPhoto.invalid && formControls.personalPhoto.touched) {
+                        <p class="text-red-500 text-xs mt-1">آپلود عکس پرسنلی الزامی است.</p>
+                    }
+                </div>
+                <!-- Passport Photo Upload -->
+                <div>
+                    <label class="form-label">آپلود عکس پاسپورت</label>
+                    <input type="file" (change)="handleFileInput($event, 'passport')" accept="image/*" class="form-input">
+                    @if (filePreviews().passport) {
+                        <img [src]="filePreviews().passport" alt="Passport Photo Preview" class="mt-2 rounded-lg object-cover h-48 w-full border">
+                    }
+                     @if (formControls.passportPhoto.invalid && formControls.passportPhoto.touched) {
+                        <p class="text-red-500 text-xs mt-1">آپلود عکس پاسپورت الزامی است.</p>
+                    }
+                </div>
+                <!-- Tazkera Photo Upload -->
+                <div>
+                    <label class="form-label">آپلود عکس تذکره</label>
+                    <input type="file" (change)="handleFileInput($event, 'tazkera')" accept="image/*" class="form-input">
+                    @if (filePreviews().tazkera) {
+                        <img [src]="filePreviews().tazkera" alt="Tazkera Photo Preview" class="mt-2 rounded-lg object-cover h-48 w-full border">
+                    }
+                     @if (formControls.tazkeraPhoto.invalid && formControls.tazkeraPhoto.touched) {
+                        <p class="text-red-500 text-xs mt-1">آپلود عکس تذکره الزامی است.</p>
+                    }
+                </div>
+            </div>
+        </fieldset>
+        
+        <div class="flex justify-end mt-8">
+            <button type="submit" class="btn btn-primary">ثبت و ادامه جهت پیش‌نمایش</button>
+        </div>
+      </form>
+    } @else if (step() === 'preview') {
+      <div>
+        <h2 class="text-2xl font-bold text-gray-800 mb-4 border-b pb-2">پیش‌نمایش اطلاعات</h2>
+        <p class="mb-6 text-gray-600">لطفا اطلاعات وارد شده را به دقت بررسی کنید. در صورت وجود هرگونه مغایرت، با کلیک بر روی دکمه «ویرایش اطلاعات» آن را اصلاح نمایید.</p>
+        
+        <div id="pdf-content" class="bg-white p-8 border rounded-md">
+          <h3 class="text-xl font-bold text-gray-800 mb-4 text-center">اطلاعات ثبت شده متقاضی</h3>
+          
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-4 text-base">
+            <div class="flex justify-between py-2 border-b"><span class="font-semibold text-gray-600">شماره پاسپورت:</span> <span class="text-gray-800 ltr">{{ registrationForm.value.passportNumber }}</span></div>
+            <div class="flex justify-between py-2 border-b"><span class="font-semibold text-gray-600">نام و تخلص (فارسی):</span> <span class="text-gray-800">{{ registrationForm.value.nameFarsi }}</span></div>
+            <div class="flex justify-between py-2 border-b"><span class="font-semibold text-gray-600">نام و تخلص (انگلیسی):</span> <span class="text-gray-800 ltr">{{ registrationForm.value.nameEnglish }}</span></div>
+            <div class="flex justify-between py-2 border-b"><span class="font-semibold text-gray-600">نام پدر:</span> <span class="text-gray-800">{{ registrationForm.value.fatherName }}</span></div>
+            <div class="flex justify-between py-2 border-b"><span class="font-semibold text-gray-600">نام پدرکلان:</span> <span class="text-gray-800">{{ registrationForm.value.grandfatherName }}</span></div>
+            <div class="flex justify-between py-2 border-b"><span class="font-semibold text-gray-600">نام مادر:</span> <span class="text-gray-800">{{ registrationForm.value.motherName }}</span></div>
+            <div class="flex justify-between py-2 border-b"><span class="font-semibold text-gray-600">شماره تماس افغانستان:</span> <span class="text-gray-800 ltr">{{ registrationForm.value.phoneAfghanistan }}</span></div>
+            <div class="flex justify-between py-2 border-b"><span class="font-semibold text-gray-600">شغل فعلی:</span> <span class="text-gray-800">{{ registrationForm.value.occupation }}</span></div>
+            <div class="md:col-span-2 flex justify-between py-2 border-b"><span class="font-semibold text-gray-600">آدرس افغانستان:</span> <span class="text-gray-800">{{ registrationForm.value.addressAfghanistan }}</span></div>
+            <div class="md:col-span-2 flex justify-between py-2 border-b"><span class="font-semibold text-gray-600">آدرس ایران:</span> <span class="text-gray-800">{{ registrationForm.value.addressIran }}</span></div>
+            <div class="md:col-span-2 flex justify-between py-2 border-b"><span class="font-semibold text-gray-600">مرکز انتخابی:</span> <span class="text-gray-800">{{ registrationForm.value.consulate }}</span></div>
+          </div>
+          
+          <div class="mt-8">
+            <h4 class="text-lg font-bold text-gray-800 mb-4">مدارک آپلود شده</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div>
+                <p class="font-semibold mb-2">عکس پرسنلی</p>
+                <img [src]="filePreviews().personal" class="rounded-lg border w-full h-auto object-contain max-h-64">
+              </div>
+               <div>
+                <p class="font-semibold mb-2">عکس پاسپورت</p>
+                <img [src]="filePreviews().passport" class="rounded-lg border w-full h-auto object-contain max-h-64">
+              </div>
+               <div>
+                <p class="font-semibold mb-2">عکس تذکره</p>
+                <img [src]="filePreviews().tazkera" class="rounded-lg border w-full h-auto object-contain max-h-64">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+          <button (click)="editForm()" class="btn btn-secondary w-full sm:w-auto">ویرایش اطلاعات</button>
+          <div class="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
+            <button (click)="generateWord()" class="btn btn-primary w-full sm:w-auto">دانلود نسخه Word</button>
+            <button (click)="generatePdf()" class="btn btn-success w-full sm:w-auto">دانلود نسخه PDF</button>
+          </div>
+        </div>
+      </div>
+    }
+  </main>
+</div>
